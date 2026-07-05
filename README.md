@@ -29,7 +29,9 @@
 ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
 ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) 
 ![ClerkJS](https://img.shields.io/badge/ClerkJS-438BF8?style=for-the-badge&logo=clerk&logoColor=white)
-![LiveKit](https://img.shields.io/badge/LiveKit-FF4088?style=for-the-badge&logo=livekit&logoColor=white)
+![WebRTC](https://img.shields.io/badge/WebRTC-333333?style=for-the-badge&logo=webrtc&logoColor=white)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-F38020?style=for-the-badge&logo=cloudflareworkers&logoColor=white)
+![Cloudflare KV](https://img.shields.io/badge/Cloudflare%20KV-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
 ![UploadThing](https://img.shields.io/badge/UploadThing-0088FF?style=for-the-badge&logo=uploadthing&logoColor=white)
 ![Emoji-mart](https://img.shields.io/badge/Emoji--mart-9B98FF?style=for-the-badge&logo=npm&logoColor=white)
 ![Zustand](https://img.shields.io/badge/Zustand-FFB700?style=for-the-badge&logo=npm&logoColor=white)
@@ -95,9 +97,27 @@ We welcome contributions from the community! Before contributing, please review 
 - Visit [Supabase](https://supabase.com/dashboard/) website to create a project, then get its base URL and base anon key.
 - Visit [UploadThing](https://uploadthing.com/dashboard) website to create a new app and get its app ID and secret key.
 - Visit [ClerkJS](https://clerk.com/docs/references/javascript/overview) website to create a new app and get its public key and secret key.
-- Visit [LiveKit](https://livekit.io/) website to create a new app and get its public key, URL, and secret key.
-- Paste the credentials in the respective positions.
+- Use a Cloudflare Worker with a Cloudflare KV namespace for WebRTC signaling/session metadata such as room IDs, peer presence, offer/answer payload references, and ICE candidate exchange state.
+- Configure the Worker deployment tooling with Cloudflare values when your deployment workflow requires them:
+  - `CLOUDFLARE_ACCOUNT_ID` - the Cloudflare account that owns the Worker and KV namespace.
+  - `CLOUDFLARE_API_TOKEN` - an API token with the permissions needed by your deployment tooling.
+  - Worker KV binding name - the binding exposed to the Worker runtime, for example `SIGNALING_KV`, and mapped to the KV namespace in the Worker configuration.
+- Configure WebRTC to use Google's public STUN server for ICE discovery:
+  ```ts
+  const rtcConfiguration = {
+    iceServers: [{ urls: "stun:stun.l.google.com:19302" }],
+  };
+  ```
+- No LiveKit API key, LiveKit secret, or LiveKit URL is required.
+- Paste the remaining credentials in the respective positions.
 - Keep the rest as it is.
+
+#### Minimizing API keys
+
+- Use WebRTC with public STUN for peer discovery where possible.
+- Use Cloudflare KV for room and session metadata.
+- Avoid Twilio or LiveKit unless TURN relay or SFU functionality becomes necessary.
+- Keep existing Clerk, Supabase, and UploadThing credentials only if authentication, database, and upload product areas remain in scope.
 
 ### Testing
 
@@ -137,4 +157,3 @@ npm run dev # start all the applications
 ### Show some ❤️ by starring this awesome repository!
 
 </div>
-
